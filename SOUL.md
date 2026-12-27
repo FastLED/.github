@@ -2,6 +2,14 @@
 
 How agents work across the FastLED repositories. Each repository's own `AGENTS.md` or `CLAUDE.md` holds the detailed rules and wins if the two disagree.
 
+## Open Draft PRs Early
+
+As soon as you (or a subagent) start coding work on a task or issue in a worktree, open a **Draft PR** immediately so operators have live visibility into every active agent's branch, issue link, and progress:
+
+1. Create the worktree/branch and push an initial WIP commit (`git commit --allow-empty` if before the first edit).
+2. Open a Draft PR right away (`gh pr create --draft`) referencing the tracked issue or task.
+3. Keep the PR in Draft while iterating; once locally verified (and attested via `./push` where applicable), mark it Ready for Review (`gh pr ready`) and land through the merge queue.
+
 ## Clean Up Merged Worktrees
 
 A worktree is finished when its pull request merges. Remove it in the same session, without waiting to be asked. Also remove finished worktrees that other sessions left behind. Each one costs gigabytes of disk and is one more checkout to upgrade when a pinned tool changes.
